@@ -1,36 +1,46 @@
-import 'package:flutter/material.dart'; // Import library Material untuk UI Flutter
+// Mengimpor library Material Design bawaan Flutter
+// Library ini menyediakan widget dasar seperti Scaffold, AppBar, Text, Container, dsb
+import 'package:flutter/material.dart';
 
 // ===== Halaman Profil Mahasiswa =====
+// Menggunakan StatelessWidget karena datanya statis (tidak berubah)
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key}); // Konstruktor tanpa parameter
+  // Konstruktor default tanpa parameter
+  const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // Scaffold digunakan untuk membuat struktur dasar halaman
+    // Memiliki AppBar di atas dan Body di bawah
     return Scaffold(
-      // Scaffold adalah struktur dasar layar (AppBar, Body, FloatingButton, dll)
+      // ===== AppBar di bagian atas =====
       appBar: AppBar(
-        title: const Text('Profil Mahasiswa'), // Judul di AppBar
+        title: const Text('Profil Mahasiswa'), // Judul halaman di bagian atas
       ),
 
-      // ===== Isi Halaman (Body) =====
+      // ===== Bagian isi utama (Body) =====
       body: Padding(
-        padding: const EdgeInsets.all(20), // Memberi jarak dari tepi layar
+        padding: const EdgeInsets.all(20), // Memberikan jarak dari tepi layar
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start, // Teks rata kiri
+          crossAxisAlignment: CrossAxisAlignment.start, // Semua elemen teks rata kiri
           children: [
-            // Tiga baris informasi profil mahasiswa
-            _info('Nama', 'Rizky Firmansyah'), // Memanggil widget _info()
+            // ===== Tiga data profil utama mahasiswa =====
+            // Masing-masing menggunakan widget _info() di bawah
+            _info('Nama', 'Rizky Firmansyah'),
             _info('NPM', '2357051016'),
             _info('Kelas', 'Kelas B'),
 
-            const SizedBox(height: 30), // Spasi vertikal
+            // Memberikan jarak vertikal sebelum tombol
+            const SizedBox(height: 30),
 
-            // Tombol kembali ke Dashboard
+            // ===== Tombol untuk kembali ke halaman Dashboard =====
             Center(
               child: ElevatedButton.icon(
-                onPressed: () => Navigator.pop(context), // Tutup halaman profil
+                onPressed: () => Navigator.pop(context),
+                // Navigator.pop digunakan untuk menutup halaman ini
+                // dan kembali ke halaman sebelumnya (Dashboard)
                 icon: const Icon(Icons.arrow_back), // Ikon panah kiri
-                label: const Text('Kembali ke Dashboard'), // Teks tombol
+                label: const Text('Kembali ke Dashboard'), // Teks di tombol
               ),
             ),
           ],
@@ -39,32 +49,37 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  // ===== Widget Kecil untuk Menampilkan Informasi =====
-  // _info() menerima label (contoh: "Nama") dan value (contoh: "Rizky Firmansyah")
+  // ===== Widget _info(): menampilkan satu baris data profil =====
+  // Parameter:
+  // label → judul kecil (misal: “Nama”)
+  // value → isi data (misal: “Rizky Firmansyah”)
   Widget _info(String label, String value) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 16), // Jarak antar info
+      padding: const EdgeInsets.only(bottom: 16), // Jarak antar baris info
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start, // Teks rata kiri
         children: [
-          // Label kecil berwarna abu (misal: "Nama")
+          // Label kecil di atas kotak data (contoh: “Nama”, “NPM”, “Kelas”)
           Text(
             label,
-            style: const TextStyle(fontSize: 13, color: Colors.grey),
+            style: const TextStyle(
+              fontSize: 13,
+              color: Colors.grey, // warna abu-abu agar tidak mencolok
+            ),
           ),
 
-          const SizedBox(height: 5),
+          const SizedBox(height: 5), // Spasi kecil antara label dan kotak data
 
-          // Kotak tampilan nilai (misal: "Rizky Firmansyah")
+          // ===== Kotak berisi nilai data =====
           Container(
-            width: double.infinity, // Lebar penuh layar
+            width: double.infinity, // Lebar mengikuti layar
             padding: const EdgeInsets.all(14), // Jarak dalam kotak
             decoration: BoxDecoration(
-              border: Border.all(color: Colors.black26), // Garis pinggir abu
+              border: Border.all(color: Colors.black26), // Garis pinggir abu muda
               borderRadius: BorderRadius.circular(10), // Sudut membulat
             ),
             child: Text(
-              value,
+              value, // Nilai data (misal: “Rizky Firmansyah”)
               style: const TextStyle(fontSize: 16), // Ukuran teks isi
             ),
           ),
